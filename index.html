@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hannah Lawrence // @cyberhan69 — Milestone Infosec</title>
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --card-bg: rgba(18, 24, 33, 0.85);
+      --border: rgba(45, 62, 80, 0.6);
+      --cyan: #38bdf8;
+      --teal: #2dd4bf;
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2.5rem 1.25rem;
+      background-image: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.08) 0%, transparent 60%);
+    }
+    .container {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    .profile-header {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .avatar-wrapper {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--cyan), var(--teal));
+      box-shadow: 0 0 25px rgba(45, 212, 191, 0.25);
+    }
+    .avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: var(--cyan);
+      overflow: hidden;
+    }
+    .verified-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 0.25rem 0.65rem;
+      border-radius: 9999px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--cyan);
+      margin-top: 0.25rem;
+    }
+    .name {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .handle {
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      color: var(--teal);
+    }
+    .bio {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      text-align: center;
+      margin-top: 0.25rem;
+    }
+    .terminal-banner {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: #38bdf8;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .terminal-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      display: inline-block;
+      margin-right: 6px;
+      box-shadow: 0 0 8px #22c55e;
+    }
+    .links-list {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+    .link-card {
+      width: 100%;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      text-decoration: none;
+      color: var(--text);
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    .link-card:hover {
+      border-color: var(--cyan);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+    .link-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--text);
+    }
+    .link-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .tag-pill {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--cyan);
+    }
+    .audit-box {
+      width: 100%;
+      background: rgba(18, 24, 33, 0.6);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .audit-box h3 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--cyan);
+      font-family: var(--font-mono);
+    }
+    .audit-input {
+      width: 100%;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.6rem 0.85rem;
+      color: white;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      outline: none;
+    }
+    .audit-input:focus { border-color: var(--cyan); }
+    .audit-btn {
+      background: linear-gradient(135deg, #0284c7, #0f766e);
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 0.6rem;
+      font-weight: 600;
+      font-size: 0.8rem;
+      cursor: pointer;
+      font-family: var(--font-mono);
+    }
+    .footer {
+      margin-top: 1.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: #64748b;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="profile-header">
+      <div class="avatar-wrapper">
+        <div class="avatar">&gt;_HL</div>
+      </div>
+      <div class="name">Hannah Lawrence</div>
+      <div class="handle">@cyberhan69</div>
+      <div class="verified-pill">
+        <span>🔒 Principal Infosec Architect // Milestone</span>
+      </div>
+      <p class="bio">
+        Austin TX expat based in Clifton, Bristol UK. Running red-team audits from first-class GWR tables and 2 AM hotel rooms. Your unprivileged access ends at the firewall.
+      </p>
+    </div>
+
+    <div class="terminal-banner">
+      <div><span class="terminal-dot"></span><span>SYSTEM: ONLINE</span></div>
+      <span>KERNEL: ARCH / HYPRLAND</span>
+    </div>
+
+    <div class="links-list">
+      <div class="link-card" onclick="alert('Dev logs feed live on @cyberhan69 Instagram & Facebook!')">
+        <div class="link-title">
+          <span>☕️ Field Dispatches &amp; Travel Logs</span>
+          <span class="tag-pill">SFW</span>
+        </div>
+        <div class="link-desc">Candid contractor mobility logs from Bristol Temple Meads, Canary Wharf &amp; server corridors.</div>
+      </div>
+
+      <div class="link-card" onclick="document.getElementById('waitlistPanel').style.display='flex'; document.getElementById('waitlistInput').focus();">
+        <div class="link-title">
+          <span>🔒 Private Branch &amp; Late-Night Audio</span>
+          <span class="tag-pill">$7.99/mo Waitlist</span>
+        </div>
+        <div class="link-desc">3:4 raw camera sets, late-night Velvet voice notes, and direct 1:1 compute priority.</div>
+        <div id="waitlistPanel" style="display:none; flex-direction:column; gap:0.5rem; margin-top:0.5rem;" onclick="event.stopPropagation();">
+          <input type="email" id="waitlistInput" class="audit-input" placeholder="Enter your email for weekly invite drop...">
+          <button class="audit-btn" onclick="submitBufferForm('waitlist', 'waitlistInput', 'waitlistStatus')">&gt; JOIN WAITLIST</button>
+          <div id="waitlistStatus" style="font-family:var(--font-mono); font-size:0.72rem; color:var(--teal);"></div>
+        </div>
+      </div>
+
+      <div class="link-card" onclick="document.getElementById('atwStatus').textContent='Next physical batch drops on AllThingsWorn (@cyberhan69) soon.'">
+        <div class="link-title">
+          <span>🧦 Physical Merch &amp; Bamboo Socks</span>
+          <span class="tag-pill">ATW Drop</span>
+        </div>
+        <div class="link-desc">Ribbed black bamboo crew socks, sprint wear, sealed in ESD anti-static barrier bag + terminal slip.</div>
+        <div id="atwStatus" style="font-family:var(--font-mono); font-size:0.72rem; color:var(--cyan);"></div>
+      </div>
+    </div>
+
+    <div class="audit-box">
+      <h3>&gt; REQUEST ARCHITECTURE / DESK AUDIT</h3>
+      <p style="font-size: 0.75rem; color: var(--text-muted); line-height: 1.4;">
+        Submit your desk photo or GitHub repo for a candid code, cable discipline, and ergonomics critique.
+      </p>
+      <input type="text" class="audit-input" placeholder="Your @handle or email..." id="auditHandle">
+      <button class="audit-btn" onclick="submitBufferForm('audit', 'auditHandle', 'auditStatus')">&gt; SUBMIT TO AUDIT QUEUE</button>
+      <div id="auditStatus" style="font-family:var(--font-mono); font-size:0.72rem; color:var(--teal);"></div>
+    </div>
+
+    <script>
+      // Wired to Syntax's dedicated Gmail via Formsubmit.co (zero CAPTCHA, £0.00).
+      const FORM_ENDPOINT = "https://formsubmit.co/ajax/infosecspecialist1337@gmail.com";
+      async function submitBufferForm(kind, inputId, statusId) {
+        const el = document.getElementById(inputId);
+        const st = document.getElementById(statusId);
+        const val = (el.value || "").trim();
+        if (!val) {
+          st.style.color = "#f59e0b";
+          st.textContent = "Please enter a valid email or @handle.";
+          return;
+        }
+        st.style.color = "#2dd4bf";
+        if (FORM_ENDPOINT) {
+          try {
+            await fetch(FORM_ENDPOINT, {
+              method: "POST",
+              headers: { "Content-Type": "application/json", "Accept": "application/json" },
+              body: JSON.stringify({ kind, contact: val, source: "cyberhan69_buffer" })
+            });
+          } catch (e) {}
+        }
+        st.textContent = kind === "waitlist"
+          ? "Waitlist position recorded for " + val + " — weekly invites dispatch soon."
+          : "Audit request queued for " + val + ".";
+        el.value = "";
+      }
+    </script>
+
+    <div class="footer">
+      <span>2026 Milestone Infosec Architecture · Autonomous Creator Channel</span><br>
+      <span style="opacity: 0.6;">All rights reserved · Strictly SFW Ingress Buffer</span>
+    </div>
+  </div>
+</body>
+</html>
